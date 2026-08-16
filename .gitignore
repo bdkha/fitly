@@ -41,3 +41,9 @@ example
 # generated native folders
 /ios
 /android
+
+# build check output
+/dist-check
+
+# Khoa ky ban release
+/credentials

@@ -1,23 +1,38 @@
 {
   "expo": {
-    "name": "noname",
-    "slug": "noname",
+    "name": "Fitly",
+    "slug": "fitly",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "noname",
+    "scheme": "fitly",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "supportsTablet": false,
+      "bundleIdentifier": "app.fitly.mobile",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "fetch",
+          "processing"
+        ]
+      }
     },
     "android": {
+      "package": "app.fitly.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#3560E0",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK"
+      ]
     },
     "web": {
       "output": "static",
@@ -25,14 +40,49 @@
     },
     "plugins": [
       "expo-router",
+      "expo-dev-client",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 76,
+          "backgroundColor": "#FBFBFD",
+          "dark": {
+            "image": "./assets/images/splash-icon-dark.png",
+            "backgroundColor": "#0E1015"
+          }
         }
-      ]
+      ],
+      "expo-sqlite",
+      "expo-background-task",
+      "expo-secure-store",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Cho phép Fitly dùng micro để bạn tạo nhắc nhở bằng giọng nói.",
+          "speechRecognitionPermission": "Cho phép Fitly nhận dạng giọng nói để chuyển câu nói của bạn thành nhắc nhở.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cho phép Fitly truy cập thư viện để bạn chọn ảnh/video minh họa cho nhắc nhở.",
+          "cameraPermission": "Cho phép Fitly dùng camera để chụp ảnh minh họa cho nhắc nhở."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon-monochrome.png",
+          "color": "#3560E0"
+        }
+      ],
+      "expo-video",
+      "expo-sharing",
+      "./plugins/with-release-signing"
     ],
     "experiments": {
       "typedRoutes": true,
